@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATA BARANG SATMADA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2318;
+    --olive:#3b3f2e;
+    --olive-dark:#242720;
+    --khaki:#a9a483;
+    --parchment:#eee8d6;
+    --parchment-light:#f8f4e8;
+    --rust:#c1502e;
+    --rust-dark:#9c3d21;
+    --gold:#c99a3c;
+    --green:#4b6b3c;
+    --green-light:#e4ead9;
+    --red:#a13d2e;
+    --red-light:#f3e1db;
+    --line:#c9c2a4;
+    --shadow: 0 2px 10px rgba(31,35,24,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    background-image:repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 32px);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== HEADER / BRAND BAR ===== */
+  header{
+    background:var(--olive);
+    background-image:linear-gradient(165deg, var(--olive) 0%, var(--olive-dark) 100%);
+    color:var(--parchment-light);
+    padding:22px clamp(16px,4vw,40px);
+    position:relative;
+    border-bottom:4px solid var(--rust);
+    box-shadow:var(--shadow);
+  }
+  header::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .header-inner{
+    max-width:1240px;margin:0 auto;position:relative;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .brand-block{display:flex;align-items:center;gap:14px;min-width:0;}
+  .brand-mark{
+    flex-shrink:0;
+    width:52px;height:52px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #4a4f39, var(--olive-dark));
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 3px rgba(201,154,60,0.15), var(--shadow);
+  }
+  .brand-mark svg{width:28px;height:28px;}
+  .brand-text{min-width:0;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;letter-spacing:.26em;font-size:10.5px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:3px;
+  }
+  h1{
+    font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.02em;
+    font-size:clamp(20px,3.6vw,32px);margin:0;text-transform:uppercase;
+    line-height:1.1;
+  }
+  .subtitle{
+    font-size:12px;color:var(--khaki);margin-top:5px;max-width:480px;line-height:1.5;
+  }
+  .header-status{
+    display:flex;align-items:center;gap:8px;
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--khaki);
+    background:rgba(0,0,0,0.18);border:1px solid rgba(201,154,60,0.3);
+    padding:8px 14px;border-radius:20px;white-space:nowrap;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#7fbf6a;box-shadow:0 0 0 0 rgba(127,191,106,0.6);animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(127,191,106,0.5);}
+    70%{box-shadow:0 0 0 6px rgba(127,191,106,0);}
+    100%{box-shadow:0 0 0 0 rgba(127,191,106,0);}
+  }
+
+  main{max-width:1240px;margin:0 auto;padding:20px clamp(14px,4vw,40px) 60px;}
+
+  /* ===== TOOLBAR ===== */
+  .toolbar{
+    display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    margin-bottom:16px;
+    background:var(--parchment-light);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px;
+    box-shadow:var(--shadow);
+  }
+  .search-wrap{flex:1;min-width:200px;position:relative;}
+  .search-wrap::before{
+    content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    color:#9a9578;font-size:15px;pointer-events:none;
+  }
+  input[type="text"], input[type="date"], select{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:4px;
+  }
+  #searchInput{width:100%;padding:10px 12px 10px 32px;border-radius:4px;}
+  #searchInput:focus{outline:2px solid var(--rust);outline-offset:1px;}
+  .btn{
+    font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;font-size:12.5px;padding:11px 20px;border-radius:4px;
+    border:none;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .btn-primary{background:var(--rust);color:#fff;box-shadow:0 2px 0 var(--rust-dark);}
+  .btn-primary:hover{background:var(--rust-dark);transform:translateY(-1px);}
+  .btn:active{transform:scale(.97);}
+
+  /* ===== STATS ===== */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:18px;
+    border-radius:6px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .stat{background:var(--parchment-light);padding:14px 16px;position:relative;}
+  .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rust);}
+  .stat .num{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;color:var(--olive);}
+  .stat .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a765f;margin-top:2px;}
+
+  /* ===== TABLE (desktop) ===== */
+  .table-wrap{
+    background:var(--parchment-light);border:1px solid var(--line);
+    border-radius:6px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .table-scroll{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;min-width:1080px;}
+  thead th{
+    text-align:left;font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--parchment-light);background:var(--olive);
+    padding:13px 12px;position:sticky;top:0;z-index:1;
+  }
+  tbody td{padding:11px 12px;font-size:12.5px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  tbody tr:hover{background:rgba(193,80,46,0.05);}
+  tbody tr:last-child td{border-bottom:none;}
+  .name-cell{font-weight:700;color:var(--ink);}
+  .no-cell{color:#9a9578;width:30px;}
+  .size-badge{
+    display:inline-block;background:var(--khaki);color:var(--olive-dark);
+    font-weight:700;font-size:12px;padding:2px 9px;border-radius:3px;white-space:nowrap;
+  }
+  .atribut-text{font-size:12px;color:#4a4736;max-width:160px;white-space:normal;}
+
+  .status-cell{display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
+  .stamp{
+    display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;
+    font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 9px;border:2px dashed;border-radius:4px;cursor:pointer;
+    transform:rotate(-1.2deg);background:none;transition:transform .1s ease;white-space:nowrap;
+  }
+  .stamp:hover{transform:rotate(-1.2deg) scale(1.04);}
+  .stamp.sudah{border-color:var(--green);color:var(--green);background:var(--green-light);}
+  .stamp.belum{border-color:var(--red);color:var(--red);background:var(--red-light);}
+  .date-tag{font-size:10.5px;color:#8a856a;padding-left:2px;}
+
+  .actions-cell{display:flex;gap:6px;}
+  .icon-btn{
+    background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 8px;
+    cursor:pointer;font-size:11.5px;color:var(--ink);font-family:'JetBrains Mono',monospace;white-space:nowrap;
+    transition:border-color .1s ease, color .1s ease;
+  }
+  .icon-btn:hover{border-color:var(--rust);color:var(--rust);}
+
+  .empty-state{padding:60px 20px;text-align:center;color:#8a856a;}
+  .empty-state .big{font-family:'Oswald',sans-serif;font-size:20px;color:var(--olive);margin-bottom:6px;text-transform:uppercase;}
+
+  /* ===== MODAL ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(31,35,24,0.6);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+    backdrop-filter:blur(2px);
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--parchment-light);border:1px solid var(--line);border-top:5px solid var(--rust);
+    width:100%;max-width:480px;padding:26px;max-height:90vh;overflow-y:auto;
+    border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  }
+  .modal h2{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:19px;margin:0 0 4px;color:var(--olive);}
+  .modal .modal-sub{font-size:12px;color:#8a856a;margin-bottom:18px;}
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:#6f6b54;margin-bottom:5px;font-weight:600;
+  }
+  .field input, .field select{width:100%;padding:10px 12px;border-radius:4px;}
+  .field input:focus, .field select:focus{outline:2px solid var(--rust);outline-offset:1px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sub-block{
+    border:1px dashed var(--line);border-radius:6px;padding:12px;margin-bottom:14px;background:rgba(169,164,131,0.08);
+  }
+  .sub-block-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:10px;}
+  .modal-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--olive);}
+
+  footer{
+    text-align:center;font-size:11px;color:#9a9578;padding:24px 20px 8px;
+    display:flex;flex-direction:column;gap:4px;align-items:center;
+  }
+  footer .foot-brand{
+    font-family:'Oswald',sans-serif;letter-spacing:.12em;font-size:11px;color:var(--olive);
+    text-transform:uppercase;
+  }
+
+  /* ===== RESPONSIVE: CARD LAYOUT ON MOBILE ===== */
+  @media (max-width:760px){
+    .table-scroll{overflow-x:visible;}
+    table, thead, tbody, tr, td{display:block;width:100%;}
+    thead{position:absolute;top:-9999px;left:-9999px;}
+    table{min-width:0;}
+    tbody tr{
+      background:#fff;border:1px solid var(--line);border-radius:8px;
+      margin-bottom:12px;padding:6px 0;box-shadow:var(--shadow);
+    }
+    tbody tr:hover{background:#fff;}
+    tbody td{
+      border-bottom:1px dashed var(--line);
+      padding:9px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      text-align:right;
+    }
+    tbody td:last-child{border-bottom:none;}
+    tbody td::before{
+      content:attr(data-th);
+      font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.08em;
+      text-transform:uppercase;color:#8a856a;text-align:left;flex-shrink:0;
+    }
+    .no-cell{display:none;}
+    .name-cell{
+      font-size:14.5px;background:var(--olive);color:var(--parchment-light);
+      border-radius:8px 8px 0 0;justify-content:flex-start !important;
+    }
+    .name-cell::before{content:"" !important;}
+    .status-cell{align-items:flex-end;}
+    .actions-cell{justify-content:flex-end;}
+  }
+
+  @media (max-width:520px){
+    .header-inner{flex-direction:column;align-items:flex-start;}
+    .header-status{align-self:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-block">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L14.4 8.2L21 9.1L16.3 13.5L17.6 20L12 16.7L6.4 20L7.7 13.5L3 9.1L9.6 8.2L12 2Z" fill="#c99a3c"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">Inventaris Perlengkapan Paskibra</div>
+        <h1>Data Barang Satmada</h1>
+        <div class="subtitle">Ukuran seragam, atribut, serta status &amp; tanggal pengambilan / pengembalian tiap anggota.</div>
+      </div>
+    </div>
+    <div class="header-status" id="storageStatus"><span class="dot"></span> Tersimpan otomatis, real-time</div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Cari nama anggota...">
+    </div>
+    <button class="btn btn-primary" id="btnAdd">+ Tambah Anggota</button>
+  </div>
+
+  <div class="stats" id="statsStrip"></div>
+
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Baju</th>
+            <th>Celana</th>
+            <th>Sepatu</th>
+            <th>Atribut Lainnya</th>
+            <th>Pengambilan</th>
+            <th>Pengembalian</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="big">Belum ada data</div>
+      <div>Tambahkan anggota pertama menggunakan tombol di atas.</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-brand">Data Barang Satmada</div>
+    <div>Data disimpan bersama (shared) — semua yang membuka halaman ini melihat data yang sama secara real time.</div>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Tambah Anggota</h2>
+    <div class="modal-sub">Isi ukuran seragam, atribut lainnya, dan status kelengkapan.</div>
+
+    <div class="field">
+      <label for="fNama">Nama Anggota</label>
+      <input type="text" id="fNama" placeholder="cth. Andi Saputra">
+    </div>
+
+    <div class="row3">
+      <div class="field">
+        <label for="fBaju">Ukuran Baju</label>
+        <select id="fBaju">
+          <option>S</option><option>M</option><option selected>L</option>
+          <option>XL</option><option>XXL</option><option>XXXL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fCelana">Ukuran Celana</label>
+        <select id="fCelana">
+          <option>S</option><option>M</option><option selected>L</option>
+          <option>XL</option><option>XXL</option><option>XXXL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fSepatu">Ukuran Sepatu</label>
+        <select id="fSepatu">
+          <option>38</option><option>39</option><option selected>40</option><option>41</option>
+          <option>42</option><option>43</option><option>44</option><option>45</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fAtribut">Atribut Lainnya</label>
+      <input type="text" id="fAtribut" placeholder="cth. Peci, ikat pinggang, tali kur, topi">
+    </div>
+
+    <div class="sub-block">
+      <div class="sub-block-title">Status Pengambilan</div>
+      <div class="row2">
+        <div class="field" style="margin-bottom:0;">
+          <label for="fAmbilStatus">Status</label>
+          <select id="fAmbilStatus">
+            <option value="belum">Belum Diambil</option>
+            <option value="sudah">Sudah Diambil</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="fAmbilTgl">Tanggal Pengambilan</label>
+          <input type="date" id="fAmbilTgl">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <div class="sub-block-title">Status Pengembalian</div>
+      <div class="row2">
+        <div class="field" style="margin-bottom:0;">
+          <label for="fKembaliStatus">Status</label>
+          <select id="fKembaliStatus">
+            <option value="belum">Belum Dikembalikan</option>
+            <option value="sudah">Sudah Dikembalikan</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="fKembaliTgl">Tanggal Pengembalian</label>
+          <input type="date" id="fKembaliTgl">
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnCancel">Batal</button>
+      <button class="btn btn-primary" id="btnSave">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'satmada:paskibra-anggota';
+const hasClaudeStorage = typeof window.storage !== 'undefined' && window.storage !== null;
+
+const storageAdapter = {
+  async get(){
+    if(hasClaudeStorage){
+      try{
+        const res = await window.storage.get(STORAGE_KEY, true);
+        return res && res.value ? res.value : null;
+      }catch(e){
+        return null;
+      }
+    }
+    try{
+      return localStorage.getItem(STORAGE_KEY);
+    }catch(e){
+      return null;
+    }
+  },
+  async set(value){
+    if(hasClaudeStorage){
+      try{
+        await window.storage.set(STORAGE_KEY, value, true);
+        return true;
+      }catch(e){
+        console.error('Gagal menyimpan (Claude storage)', e);
+        return false;
+      }
+    }
+    try{
+      localStorage.setItem(STORAGE_KEY, value);
+      return true;
+    }catch(e){
+      console.error('Gagal menyimpan (localStorage)', e);
+      return false;
+    }
+  }
+};
+
+let members = [];
+let editingId = null;
+
+const tableBody = document.getElementById('tableBody');
+const emptyState = document.getElementById('emptyState');
+const statsStrip = document.getElementById('statsStrip');
+const overlay = document.getElementById('overlay');
+const searchInput = document.getElementById('searchInput');
+
+function uid(){ return 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,8); }
+function todayStr(){
+  const d = new Date();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+function formatTanggal(str){
+  if(!str) return '';
+  const [y,m,d] = str.split('-');
+  const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return `${d} ${bulan[parseInt(m,10)-1]} ${y}`;
+}
+
+async function loadData(){
+  try{
+    const raw = await storageAdapter.get();
+    members = raw ? JSON.parse(raw) : [];
+  }catch(e){
+    members = [];
+  }
+  const migrated = migrateCelanaSizes();
+  render();
+  if(migrated) await saveData();
+}
+
+function migrateCelanaSizes(){
+  const numToLetter = {
+    '28':'S', '29':'S',
+    '30':'M', '31':'M',
+    '32':'L', '33':'L',
+    '34':'XL', '35':'XL', '36':'XL',
+    '37':'XXL', '38':'XXL',
+    '39':'XXXL', '40':'XXXL'
+  };
+  let changed = false;
+  members.forEach(m => {
+    if(m.celana && numToLetter[String(m.celana)]){
+      m.celana = numToLetter[String(m.celana)];
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+async function saveData(){
+  const ok = await storageAdapter.set(JSON.stringify(members));
+  if(!ok){
+    alert('Gagal menyimpan data. Coba lagi.');
+  }
+}
+
+function render(){
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = members.filter(m => m.nama.toLowerCase().includes(query));
+
+  const totalAmbil = members.filter(m => m.ambilStatus === 'sudah').length;
+  const totalKembali = members.filter(m => m.kembaliStatus === 'sudah').length;
+  statsStrip.innerHTML = `
+    <div class="stat"><div class="num">${members.length}</div><div class="lbl">Total Anggota</div></div>
+    <div class="stat"><div class="num">${totalAmbil}/${members.length}</div><div class="lbl">Sudah Mengambil</div></div>
+    <div class="stat"><div class="num">${totalKembali}/${members.length}</div><div class="lbl">Sudah Mengembalikan</div></div>
+  `;
+
+  if(filtered.length === 0){
+    tableBody.innerHTML = '';
+    emptyState.style.display = 'block';
+    emptyState.querySelector('.big').textContent = members.length === 0 ? 'Belum ada data' : 'Tidak ditemukan';
+    emptyState.querySelector('div:last-child').textContent = members.length === 0
+      ? 'Tambahkan anggota pertama menggunakan tombol di atas.'
+      : 'Coba kata kunci pencarian lain.';
+    return;
+  }
+  emptyState.style.display = 'none';
+
+  tableBody.innerHTML = filtered.map((m, idx) => `
+    <tr>
+      <td class="no-cell" data-th="No">${idx+1}</td>
+      <td class="name-cell" data-th="Nama">${escapeHtml(m.nama)}</td>
+      <td data-th="Baju"><span class="size-badge">${escapeHtml(m.baju)}</span></td>
+      <td data-th="Celana"><span class="size-badge">${escapeHtml(m.celana)}</span></td>
+      <td data-th="Sepatu"><span class="size-badge">${escapeHtml(m.sepatu)}</span></td>
+      <td class="atribut-text" data-th="Atribut">${escapeHtml(m.atribut || '-')}</td>
+      <td data-th="Pengambilan">
+        <div class="status-cell">
+          <button class="stamp ${m.ambilStatus}" data-id="${m.id}" data-field="ambil">
+            ${m.ambilStatus === 'sudah' ? '✓ Sudah Diambil' : '✕ Belum Diambil'}
+          </button>
+          ${m.ambilStatus === 'sudah' && m.ambilTgl ? `<span class="date-tag">${formatTanggal(m.ambilTgl)}</span>` : ''}
+        </div>
+      </td>
+      <td data-th="Pengembalian">
+        <div class="status-cell">
+          <button class="stamp ${m.kembaliStatus}" data-id="${m.id}" data-field="kembali">
+            ${m.kembaliStatus === 'sudah' ? '✓ Sudah Kembali' : '✕ Belum Kembali'}
+          </button>
+          ${m.kembaliStatus === 'sudah' && m.kembaliTgl ? `<span class="date-tag">${formatTanggal(m.kembaliTgl)}</span>` : ''}
+        </div>
+      </td>
+      <td class="actions-cell" data-th="Aksi">
+        <button class="icon-btn" data-action="edit" data-id="${m.id}">Ubah</button>
+        <button class="icon-btn" data-action="delete" data-id="${m.id}">Hapus</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+tableBody.addEventListener('click', async (e) => {
+  const stampBtn = e.target.closest('.stamp');
+  if(stampBtn){
+    const id = stampBtn.dataset.id;
+    const field = stampBtn.dataset.field;
+    const m = members.find(x => x.id === id);
+    if(m){
+      const statusKey = field + 'Status';
+      const tglKey = field + 'Tgl';
+      if(m[statusKey] === 'sudah'){
+        m[statusKey] = 'belum';
+        m[tglKey] = '';
+      }else{
+        m[statusKey] = 'sudah';
+        m[tglKey] = todayStr();
+      }
+      render();
+      await saveData();
+    }
+    return;
+  }
+  const actionBtn = e.target.closest('[data-action]');
+  if(actionBtn){
+    const id = actionBtn.dataset.id;
+    if(actionBtn.dataset.action === 'edit'){
+      openModal(id);
+    }else if(actionBtn.dataset.action === 'delete'){
+      const m = members.find(x => x.id === id);
+      if(m && confirm(`Hapus data "${m.nama}"?`)){
+        members = members.filter(x => x.id !== id);
+        render();
+        await saveData();
+      }
+    }
+  }
+});
+
+searchInput.addEventListener('input', render);
+
+function openModal(id){
+  editingId = id || null;
+  const modalTitle = document.getElementById('modalTitle');
+  if(id){
+    const m = members.find(x => x.id === id);
+    modalTitle.textContent = 'Ubah Data Anggota';
+    document.getElementById('fNama').value = m.nama;
+    document.getElementById('fBaju').value = m.baju;
+    document.getElementById('fCelana').value = m.celana;
+    document.getElementById('fSepatu').value = m.sepatu;
+    document.getElementById('fAtribut').value = m.atribut || '';
+    document.getElementById('fAmbilStatus').value = m.ambilStatus;
+    document.getElementById('fAmbilTgl').value = m.ambilTgl || '';
+    document.getElementById('fKembaliStatus').value = m.kembaliStatus;
+    document.getElementById('fKembaliTgl').value = m.kembaliTgl || '';
+  }else{
+    modalTitle.textContent = 'Tambah Anggota';
+    document.getElementById('fNama').value = '';
+    document.getElementById('fBaju').value = 'L';
+    document.getElementById('fCelana').value = 'L';
+    document.getElementById('fSepatu').value = '40';
+    document.getElementById('fAtribut').value = '';
+    document.getElementById('fAmbilStatus').value = 'belum';
+    document.getElementById('fAmbilTgl').value = '';
+    document.getElementById('fKembaliStatus').value = 'belum';
+    document.getElementById('fKembaliTgl').value = '';
+  }
+  overlay.classList.add('open');
+  document.getElementById('fNama').focus();
+}
+
+function closeModal(){
+  overlay.classList.remove('open');
+  editingId = null;
+}
+
+document.getElementById('btnAdd').addEventListener('click', () => openModal(null));
+document.getElementById('btnCancel').addEventListener('click', closeModal);
+overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+
+document.getElementById('fAmbilStatus').addEventListener('change', (e) => {
+  const tglField = document.getElementById('fAmbilTgl');
+  if(e.target.value === 'sudah' && !tglField.value) tglField.value = todayStr();
+  if(e.target.value === 'belum') tglField.value = '';
+});
+document.getElementById('fKembaliStatus').addEventListener('change', (e) => {
+  const tglField = document.getElementById('fKembaliTgl');
+  if(e.target.value === 'sudah' && !tglField.value) tglField.value = todayStr();
+  if(e.target.value === 'belum') tglField.value = '';
+});
+
+document.getElementById('btnSave').addEventListener('click', async () => {
+  const nama = document.getElementById('fNama').value.trim();
+  if(!nama){
+    alert('Nama anggota wajib diisi.');
+    return;
+  }
+  const data = {
+    nama,
+    baju: document.getElementById('fBaju').value,
+    celana: document.getElementById('fCelana').value,
+    sepatu: document.getElementById('fSepatu').value,
+    atribut: document.getElementById('fAtribut').value.trim(),
+    ambilStatus: document.getElementById('fAmbilStatus').value,
+    ambilTgl: document.getElementById('fAmbilTgl').value,
+    kembaliStatus: document.getElementById('fKembaliStatus').value,
+    kembaliTgl: document.getElementById('fKembaliTgl').value,
+  };
+  if(editingId){
+    const m = members.find(x => x.id === editingId);
+    Object.assign(m, data);
+  }else{
+    members.push({ id: uid(), ...data });
+  }
+  closeModal();
+  render();
+  await saveData();
+});
+
+loadData();
+
+const statusEl = document.getElementById('storageStatus');
+if(statusEl){
+  statusEl.innerHTML = hasClaudeStorage
+    ? '<span class="dot"></span> Tersimpan otomatis (real-time, bersama)'
+    : '<span class="dot"></span> Tersimpan otomatis di perangkat ini';
+}
+</script>
+</body>
+</html>
